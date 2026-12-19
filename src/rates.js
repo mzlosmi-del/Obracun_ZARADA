@@ -178,18 +178,18 @@ export const REFERENCE_DATA = {
     obrazac: "PP GPDG",
     izvor: "Poreska uprava — Poreski informator, april 2026",
   },
-  // Prosečna zarada — RZS, avgust 2026 (Saopštenje ZR10 br. 285, objavljeno 26.10.2026).
-  // Ažurirano 5.11.2026. Kurs: NBS srednji 2.11.2026 (117,5417).
+  // Prosečna zarada — RZS, septembar 2026 (Saopštenje ZR10 br. 314, objavljeno 25.11.2026).
+  // Ažurirano 20.12.2026. Kurs: NBS srednji 16.12.2026 (117,7860).
   // NAPOMENA: `objavljeno` se koristi u statičnom tekstu na /prosecna-zarada (pages.jsx,
   // ProsecnaZaradaPage) — ažurirati zajedno sa mesec/neto/bruto svakog refresh-a.
   prosecnaZarada2026: {
-    neto: 117282,
-    bruto: 161953,
-    medijalnaNeto: 93325,
-    beogradNeto: 143965, // Beogradski region, neto
-    mesec: "avgust 2026",
-    objavljeno: "26. oktobra 2026",
-    kursEur: 117.54,
+    neto: 119335,
+    bruto: 164746,
+    medijalnaNeto: 94829,
+    beogradNeto: 146797, // Beogradski region, neto
+    mesec: "septembar 2026",
+    objavljeno: "25. novembra 2026",
+    kursEur: 117.79,
     izvor: "RZS",
   },
   // Mesečni niz 2026 (RZS) — tabela na /prosecna-zarada. Svaki refresh: dodati red.
@@ -203,6 +203,7 @@ export const REFERENCE_DATA = {
     { mesec: "Jun", bruto: 166123, neto: 120401, medijalna: 94281 },
     { mesec: "Jul", bruto: 167402, neto: 121346, medijalna: 95036 },
     { mesec: "Avgust", bruto: 161953, neto: 117282, medijalna: 93325 },
+    { mesec: "Septembar", bruto: 164746, neto: 119335, medijalna: 94829 },
   ],
   // Decembar 2025 (RZS, objavljeno februara 2026) — osnovica za jubilarnu nagradu
   // u državnim organima (PKU čl. 46: „poslednji mesec u prethodnoj kalendarskoj godini")

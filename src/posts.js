@@ -136,7 +136,7 @@ export const POSTS = [
   {
     id: "porodiljsko-odsustvo",
     date: "11. jul 2026",
-    updated: "5. novembar 2026",
+    updated: "20. decembar 2026",
     tag: "Zakon o radu",
     title: "Porodiljsko odsustvo 2026 — naknada, obračun i isplata",
     summary: "Isplata porodiljskog stiže po pravilu oko 20. u mesecu — zakon ne fiksira datum. Naknada = prosek osnovica za 18 meseci, najviše 5 prosečnih zarada.",
@@ -154,10 +154,10 @@ export const POSTS = [
   {
     id: "prosecna-plata-srbija",
     date: "19. jun 2026",
-    updated: "5. novembar 2026",
+    updated: "20. decembar 2026",
     tag: "Zarada",
-    title: "Prosečna plata u Srbiji 2026: 117.282 din (998 €), avgust",
-    summary: "117.282 din (≈998 €) — prosečna neto plata u Srbiji, avgust 2026 (RZS). Bruto 161.953, medijalna 93.325 din. Pregled po mesecima, sektorima i gradovima.",
+    title: "Prosečna plata u Srbiji 2026: 119.335 din (1.013 €), septembar",
+    summary: "119.335 din (≈1.013 €) — prosečna neto plata u Srbiji, septembar 2026 (RZS). Bruto 164.746, medijalna 94.829 din. Pregled po mesecima, sektorima i gradovima.",
     ogImage: "https://www.platnilistic.rs/media/prosecna-plata-2026.png",
     hasFaq: true,
   },
@@ -370,10 +370,10 @@ export const POSTS = [
   {
     id: "otpremnina-obracun",
     date: "5. januar 2026",
-    updated: "5. novembar 2026",
+    updated: "20. decembar 2026",
     tag: "Zakon o radu",
     title: "Otpremnina za penziju i tehnološki višak — iznos, obračun i porez",
-    summary: "Otpremnina za odlazak u penziju: najmanje 2 prosečne zarade RS (234.564 RSD, avgust 2026). Za tehnološki višak: min. 1/3 zarade po godini staža. Obračun i porez.",
+    summary: "Otpremnina za penziju: najmanje 2 prosečne zarade RS (238.670 RSD, septembar 2026). Tehnološki višak: min. 1/3 zarade po godini staža. Obračun i porez.",
     hasFaq: true,
   },
 ];

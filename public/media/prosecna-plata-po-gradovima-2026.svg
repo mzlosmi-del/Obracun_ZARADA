@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-labelledby="t3 d3" font-family="Inter, Arial, sans-serif">
-  <title id="t3">Prosečna neto plata po opštinama i regionima u Srbiji, avgust 2026</title>
-  <desc id="d3">Horizontalni bar grafikon neto zarada za avgust 2026: Stari grad (Beograd) 186.996, Vračar 185.365, Beogradski region 143.965, državni prosek 117.282, Preševo 81.543 dinara. Stari grad je opština sa najvišom, a Preševo sa najnižom prosečnom neto zaradom u Srbiji.</desc>
+  <title id="t3">Prosečna neto plata po opštinama i regionima u Srbiji, septembar 2026</title>
+  <desc id="d3">Horizontalni bar grafikon neto zarada za septembar 2026: Stari grad (Beograd) 191.883, Vračar 189.013, Beogradski region 146.797, državni prosek 119.335, Preševo 83.205 dinara. Stari grad je opština sa najvišom, a Preševo sa najnižom prosečnom neto zaradom u Srbiji.</desc>
   <rect width="720" height="380" fill="#ffffff"/>
-  <text x="40" y="38" font-size="20" font-weight="700" fill="#0f2742">Prosečna neto plata po opštinama (avgust 2026)</text>
-  <text x="40" y="60" font-size="13" fill="#64748b">Avgust 2026 · mesečno, neto · Izvor: RZS</text>
+  <text x="40" y="38" font-size="20" font-weight="700" fill="#0f2742">Prosečna neto plata po opštinama (septembar 2026)</text>
+  <text x="40" y="60" font-size="13" fill="#64748b">Septembar 2026 · mesečno, neto · Izvor: RZS</text>
 
   <g font-size="13" fill="#0f2742" text-anchor="end" font-weight="600">
     <text x="190" y="101">Stari grad (Beograd)</text>
@@ -13,18 +13,18 @@
     <text x="190" y="309">Preševo</text>
   </g>
 
-  <!-- bars (x start 200, max width 420 at value 186996) -->
+  <!-- bars (x start 200, max width 420 at value 191883) -->
   <g>
     <rect x="200" y="80" width="420.0" height="30" rx="4" fill="#1f6feb"/>
-    <text x="628" y="101" font-size="13" font-weight="800" fill="#1f6feb">186.996</text>
-    <rect x="200" y="132" width="416.3" height="30" rx="4" fill="#3b82f6"/>
-    <text x="624" y="153" font-size="13" font-weight="700" fill="#0f2742">185.365</text>
-    <rect x="200" y="184" width="323.4" height="30" rx="4" fill="#3b82f6"/>
-    <text x="531" y="205" font-size="13" font-weight="700" fill="#0f2742">143.965</text>
-    <rect x="200" y="236" width="263.4" height="30" rx="4" fill="#16a34a"/>
-    <text x="471" y="257" font-size="13" font-weight="800" fill="#16a34a">117.282</text>
-    <rect x="200" y="288" width="183.1" height="30" rx="4" fill="#cbd5e1"/>
-    <text x="391" y="309" font-size="13" font-weight="700" fill="#475569">81.543</text>
+    <text x="628" y="101" font-size="13" font-weight="800" fill="#1f6feb">191.883</text>
+    <rect x="200" y="132" width="413.7" height="30" rx="4" fill="#3b82f6"/>
+    <text x="621" y="153" font-size="13" font-weight="700" fill="#0f2742">189.013</text>
+    <rect x="200" y="184" width="321.3" height="30" rx="4" fill="#3b82f6"/>
+    <text x="529" y="205" font-size="13" font-weight="700" fill="#0f2742">146.797</text>
+    <rect x="200" y="236" width="261.2" height="30" rx="4" fill="#16a34a"/>
+    <text x="469" y="257" font-size="13" font-weight="800" fill="#16a34a">119.335</text>
+    <rect x="200" y="288" width="182.1" height="30" rx="4" fill="#cbd5e1"/>
+    <text x="390" y="309" font-size="13" font-weight="700" fill="#475569">83.205</text>
   </g>
   <text x="40" y="360" font-size="12" fill="#94a3b8">platnilistic.rs · Beograd je ~23% iznad državnog proseka, Preševo ~30% ispod</text>
 </svg>

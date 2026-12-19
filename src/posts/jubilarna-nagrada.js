@@ -71,15 +71,15 @@ Osnovica je prosečna zarada u RS **iz decembra prethodne godine**, a isplata do
 
 Čl. 31 PKU za zaposlene u osnovnim i srednjim školama i domovima učenika, posle izmena iz 2025. („Sl. glasnik RS" 13/2025):
 
-| Jubilej | Članovi sindikata potpisnika | Nečlanovi (50% po PKU) | Primer — prosek RS 161.953 RSD |
+| Jubilej | Članovi sindikata potpisnika | Nečlanovi (50% po PKU) | Primer — prosek RS 164.746 RSD |
 |---|---|---|---|
-| 10 godina | pola prosečne plate | četvrtina | 80.977 RSD |
-| 20 godina | jedna prosečna plata | pola | 161.953 RSD |
-| 30 godina | jedna i po | tri četvrtine | 242.930 RSD |
-| 35 godina | dve | jedna | 323.906 RSD |
-| 40 godina | dve i po | jedna i četvrt | 404.883 RSD |
+| 10 godina | pola prosečne plate | četvrtina | 82.373 RSD |
+| 20 godina | jedna prosečna plata | pola | 164.746 RSD |
+| 30 godina | jedna i po | tri četvrtine | 247.119 RSD |
+| 35 godina | dve | jedna | 329.492 RSD |
+| 40 godina | dve i po | jedna i četvrt | 411.865 RSD |
 
-Osnovica je **prosečna plata po zaposlenom u školi u prethodnom mesecu ili prosečna zarada u RS za prethodni mesec — šta je za zaposlenog povoljnije**. Primer u tabeli koristi poslednji objavljeni prosek RS (avgust 2026, bruto). Nagrada se isplaćuje u godini u kojoj zaposleni navrši jubilej, a broje se godine rada „ostvarenog u radnom odnosu" — ne samo u toj školi.
+Osnovica je **prosečna plata po zaposlenom u školi u prethodnom mesecu ili prosečna zarada u RS za prethodni mesec — šta je za zaposlenog povoljnije**. Primer u tabeli koristi poslednji objavljeni prosek RS (septembar 2026, bruto). Nagrada se isplaćuje u godini u kojoj zaposleni navrši jubilej, a broje se godine rada „ostvarenog u radnom odnosu" — ne samo u toj školi.
 
 **Umanjenje od 50% za nečlanove sindikata.** Izmene iz 2025. predvidele su da zaposleni koji nisu članovi reprezentativnih sindikata potpisnika dobijaju polovinu iznosa. **Apelacioni sud u Novom Sadu je pravnosnažno presudio** (vest od 19. avgusta 2026) da je to diskriminacija i naložio školi da isplati punu nagradu sa zakonskom kamatom, uz obrazloženje da je jubilarna nagrada nagrada za dugogodišnji rad, pa ne može zavisiti od članstva u sindikatu. Ako ste dobili umanjen iznos, imate rok zastarelosti od 3 godine da potražujete razliku.
 
