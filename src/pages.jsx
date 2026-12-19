@@ -1434,7 +1434,7 @@ export function RadniDaniPage() {
       </table>
       <p><strong>„Radni dani (fond)"</strong> su svi dani ponedeljak–petak — to je zvanični mogući fond koji se koristi za obračun <a href="/minimalna-zarada">minimalne zarade</a> (cena radnog časa × fond sati) i satnice. <strong>„Dani bez praznika"</strong> su fond umanjen za državne praznike koji padaju na radni dan — toliko se dana stvarno radi. Napomena za februar: pošto Sretenje (15. februar) pada u nedelju, neradan je i utorak 17. februar. Tačne datume proverite u <a href="/praznici-2026">spisku praznika za 2026</a>.</p>
 
-      <p><strong>Minimalac po mesecima zavisi od fonda sati</strong> — mesečna minimalna zarada = cena radnog časa × broj radnih sati u tom mesecu, pa se razlikuje od meseca do meseca (vidi <a href="/minimalna-zarada">minimalnu zaradu 2026</a>). Od 1. januara 2027. cena radnog časa je 405 RSD neto — tabela je u pregledu <a href="/minimalna-zarada#minimalac-2027">minimalca za 2027.</a></p>
+      <p><strong>Minimalac po mesecima zavisi od fonda sati</strong> — mesečna minimalna zarada = cena radnog časa × broj radnih sati u tom mesecu, pa se razlikuje od meseca do meseca (vidi <a href="/minimalna-zarada">minimalnu zaradu 2026</a>). Od 1. januara 2027. cena radnog časa je 405 RSD neto — tabela je u pregledu <a href="/minimalna-zarada#minimalac-2027">minimalca za 2027.</a> Fond sati za narednu godinu nalazi se na strani <a href="/radni-dani-2027">radni dani i radni sati 2027</a>.</p>
 
       <h2>Fond sati po mesecima 2026 (detaljno)</h2>
       {dana.map((r) => (
@@ -1457,6 +1457,7 @@ export function RadniDaniPage() {
       { q: "Kako se tretiraju državni praznici u obračunu zarade?", a: "Zaposleni koji ne rade na državni praznik imaju pravo na punu naknadu zarade (1 dan = 1 radni dan u obračunu). Ko radi na praznik prima uvećanje od najmanje 110% zarade za taj dan." },
     ],
     related: [
+      { href: "/radni-dani-2027", label: "Radni dani 2027" },
       { href: "/praznici-2026", label: "Praznici 2026" },
       { href: "/minimalna-zarada", label: "Minimalna zarada — minimalac 2026. i 2027." },
       { href: "/bolovanje", label: "Kalkulator bolovanja" },
@@ -1464,6 +1465,89 @@ export function RadniDaniPage() {
     ],
     // Verifikovano 6.7.2026: fond potvrđen uz Paragraf tabelu minimalne zarade 2026 (261 dan / 2.088 h).
     sourceNote: <>Izvor: Zakon o državnim i drugim praznicima u RS (Sl. glasnik RS); fond sati usklađen sa zvaničnom tabelom minimalne zarade za 2026.</>,
+  }} />;
+}
+
+export function RadniDani2027Page() {
+  const dana = REFERENCE_DATA.radniDani2027;
+  const m27 = REFERENCE_DATA.minimalnaZarada2027;
+  const ukupnoDana = dana.reduce((s, r) => s + r.radniDani, 0);
+  const ukupnoSati = dana.reduce((s, r) => s + r.radniSati, 0);
+  const ukupnoBezPraznika = dana.reduce((s, r) => s + r.bezPraznika, 0);
+  const praznikaNaRadniDan = ukupnoDana - ukupnoBezPraznika;
+  // Tekući mesec u title/meta prati datum (pečenje pri prerenderu + mesečni redeploy);
+  // pre 2027. se drži januar.
+  const now = new Date();
+  const mIdx = now.getFullYear() >= 2027 ? (now.getFullYear() > 2027 ? 11 : now.getMonth()) : 0;
+  const tekuci = dana[mIdx];
+  const mesecLc = tekuci.mesec.toLowerCase();
+  const netoMes = (r) => (m27.cenaRadnogCasaNeto * r.radniSati).toLocaleString("sr-RS");
+  return <ReferencePage cfg={{
+    slug: "radni-dani-2027",
+    title: `Radni sati 2027 po mesecima — ${mesecLc} ${tekuci.radniSati} h | PlatniListić`,
+    description: `Fond radnih sati po mesecima 2027: ${mesecLc} ${tekuci.radniSati} h (${tekuci.radniDani} dana). Ukupno ${ukupnoDana} dana / ${ukupnoSati.toLocaleString("sr-RS")} sati, praznici i minimalac.`,
+    h1: "Radni dani i broj radnih sati po mesecima 2027 (Srbija)",
+    breadcrumbName: "Radni dani 2027",
+    body: (<>
+      <p>U 2027. godini ima ukupno <strong>{ukupnoDana} mogućih radnih dana</strong>, odnosno <strong>{ukupnoSati.toLocaleString("sr-RS")} radnih sati</strong> (fond od 8 sati dnevno, ponedeljak–petak). Kada se odbije <strong>{praznikaNaRadniDan} državnih i verskih praznika</strong> koji padaju na radni dan, ostaje <strong>{ukupnoBezPraznika} efektivnih radnih dana</strong>. Fond sati je osnova za obračun <a href="/minimalna-zarada#minimalac-2027">minimalne zarade za 2027.</a>, naknade za bolovanje i satnice.</p>
+      <h2>Radni dani i fond sati po mesecima 2027</h2>
+      <table className="ref-table" aria-label="Radni dani i radni sati po mesecima za 2027">
+        <thead>
+          <tr><th>Mesec 2027.</th><th>Radni dani (fond)</th><th>Radni sati (fond)</th><th>Praznici na radni dan</th><th>Dani bez praznika</th></tr>
+        </thead>
+        <tbody>
+          {dana.map((r) => (
+            <tr key={r.mesec}>
+              <td>{r.mesec}</td>
+              <td>{r.radniDani}</td>
+              <td>{r.radniSati}</td>
+              <td>{r.praznici}</td>
+              <td>{r.bezPraznika}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr><th>Ukupno 2027.</th><th>{ukupnoDana}</th><th>{ukupnoSati.toLocaleString("sr-RS")}</th><th></th><th>{ukupnoBezPraznika}</th></tr>
+        </tfoot>
+      </table>
+      <p><strong>„Radni dani (fond)"</strong> su svi dani od ponedeljka do petka — to je mogući fond koji se koristi za obračun minimalne zarade (cena radnog časa × fond sati) i satnice. <strong>„Dani bez praznika"</strong> su fond umanjen za praznike koji padaju na radni dan — toliko se dana stvarno radi. Prosečan mesečni fond je 174 sata, ali nijedan mesec u 2027. nema tačno toliko: fond se kreće od 160 sati (februar) do 184 sata (mart i decembar).</p>
+
+      <h2>Praznici 2027. koji menjaju fond</h2>
+      <p>Najviše se izdvaja prelaz iz aprila u maj. Pravoslavni Vaskrs 2027. pada u nedelju, 2. maja, pa su neradni Veliki petak (30. april) i Vaskršnji ponedeljak (3. maj). Praznik rada se slavi 1. i 2. maja, a to su subota i nedelja. Prema Zakonu o državnim i drugim praznicima, kada praznik padne u nedelju, neradan je i prvi naredni radni dan. Pošto je ponedeljak, 3. maj, već neradan zbog Vaskrsa, preneti dan je utorak, 4. maj. Rezultat je pet neradnih dana zaredom, od petka 30. aprila do utorka 4. maja.</p>
+      <p>Nova godina (1. i 2. januar) i Božić (7. januar) daju dva neradna dana na radni dan, jer je 2. januar subota. Sretenje, 15. i 16. februar, pada u ponedeljak i utorak, a Dan primirja, 11. novembar, u četvrtak. Ukupno je {praznikaNaRadniDan} praznika na radni dan.</p>
+
+      <h2>Minimalac 2027. po mesecima</h2>
+      <p>Minimalna cena radnog časa od 1. januara 2027. iznosi {m27.cenaRadnogCasaNeto} RSD neto, pa se mesečni minimalac menja sa fondom sati. U januaru (168 h) iznosi {netoMes(dana[0])} RSD neto, u februaru (160 h) {netoMes(dana[1])} RSD, a u martu i decembru (184 h) {netoMes(dana[2])} RSD. Svih dvanaest meseci i iznose u bruto vidite u pregledu <a href="/minimalna-zarada#minimalac-2027">minimalca za 2027.</a></p>
+
+      <h2>Fond sati po mesecima 2027 (detaljno)</h2>
+      {dana.map((r) => (
+        <div key={r.mesec} className="month-block">
+          <h3>Radni sati u mesecu {r.mesec.toLowerCase()} 2027: {r.radniSati} ({r.radniDani} radnih dana)</h3>
+          <p>
+            {r.mesec} 2027. ima <strong>{r.radniDani} radnih dana</strong> (fond od <strong>{r.radniSati} radnih sati</strong>, 8 h dnevno).{" "}
+            {r.praznici === "—"
+              ? "U ovom mesecu nema praznika na radni dan, pa je efektivan broj radnih dana isti kao mogući fond."
+              : <>Praznici na radni dan: {r.praznici} — efektivno se radi <strong>{r.bezPraznika} {r.bezPraznika % 10 === 1 && r.bezPraznika % 100 !== 11 ? "dan" : "dana"}</strong>.</>}
+          </p>
+        </div>
+      ))}
+    </>),
+    faq: [
+      { q: "Koliko radnih dana ima u 2027. godini u Srbiji?", a: `Mogući fond je ${ukupnoDana} radnih dana (${ukupnoSati.toLocaleString("sr-RS")} sati). Kada se odbije ${praznikaNaRadniDan} praznika koji padaju na radni dan, efektivno se radi ${ukupnoBezPraznika} dana.` },
+      { q: "Koliko radnih sati ima januar 2027?", a: `Januar 2027. ima ${dana[0].radniDani} radnih dana, odnosno fond od ${dana[0].radniSati} radnih sati. Nova godina (1. januar) i Božić (7. januar) padaju na radni dan, pa se efektivno radi ${dana[0].bezPraznika} dana.` },
+      { q: "Koliko radnih sati ima februar 2027?", a: `Februar 2027. ima ${dana[1].radniDani} radnih dana, odnosno fond od ${dana[1].radniSati} radnih sati — najmanje u godini. Sretenje (15. i 16. februar) je neradno.` },
+      { q: "Koji mesec 2027. ima najviše radnih sati?", a: `Mart i decembar 2027. imaju po ${dana[2].radniDani} radna dana, odnosno ${dana[2].radniSati} radnih sati — najviše u godini.` },
+      { q: "Koji su praznici na radni dan u 2027?", a: "Osam dana: 1. i 7. januar, 15. i 16. februar, 30. april (Veliki petak), 3. maj (Vaskršnji ponedeljak), 4. maj (preneti dan za Praznik rada) i 11. novembar." },
+      { q: "Zašto je 4. maj 2027. neradan?", a: "Drugi dan Praznika rada, 2. maj, pada u nedelju, pa je po Zakonu o državnim i drugim praznicima neradan prvi naredni radni dan. Pošto je ponedeljak, 3. maj, već neradan zbog Vaskršnjeg ponedeljka, preneti dan je utorak, 4. maj." },
+      { q: "Koliki je minimalac u januaru 2027?", a: `Minimalna cena radnog časa je ${m27.cenaRadnogCasaNeto} RSD neto, a januar ima ${dana[0].radniSati} radnih sati, pa minimalac iznosi ${netoMes(dana[0])} RSD neto.` },
+    ],
+    related: [
+      { href: "/radni-dani-2026", label: "Radni dani 2026" },
+      { href: "/minimalna-zarada#minimalac-2027", label: "Minimalac 2027. po mesecima" },
+      { href: "/praznici-2026", label: "Praznici 2026" },
+      { href: "/", label: "Bruto u neto kalkulator" },
+    ],
+    sourceNote: <>Izvor: Zakon o državnim i drugim praznicima u Republici Srbiji (čl. 1a, 2 i 3a). Fond sati izračunat iz kalendara za 2027. (ponedeljak–petak, 8 sati dnevno); minimalna cena rada prema Odluci Vlade RS od 20. avgusta 2026.</>,
   }} />;
 }
 

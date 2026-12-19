@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { fmt, pct, NumberInput, TextInput, ResultRow, SectionTitle, AnimatedNum, GaugeBar, FreshnessStamp } from "./ui.jsx";
 import { useSeo } from "./seo.jsx";
 import { webAppLd } from "./schema.js";
-import { getNonTaxable, DEFAULT_RATES } from "./rates.js";
+import { getNonTaxable, DEFAULT_RATES, REFERENCE_DATA, godinaParametara, minimalacTekst } from "./rates.js";
 import { WebsitePromo, WebsiteCTABanner, SidebarWebsiteTeaser, WebsiteStickyFooter } from "./WebsitePromo.jsx";
 import { track, trackOnce } from "./track.js";
 import { LeadModalHost, LEAD_PATH } from "./lead.jsx";
@@ -32,6 +32,7 @@ const GodisnjiOdmorPage = lazy(() => import("./pages.jsx").then(m => ({ default:
 const JubilarnaPage = lazy(() => import("./pages.jsx").then(m => ({ default: m.JubilarnaPage })));
 const UgovorODeluPage = lazy(() => import("./pages.jsx").then(m => ({ default: m.UgovorODeluPage })));
 const RadniDaniPage = lazy(() => import("./pages.jsx").then(m => ({ default: m.RadniDaniPage })));
+const RadniDani2027Page = lazy(() => import("./pages.jsx").then(m => ({ default: m.RadniDani2027Page })));
 const PrazniciPage = lazy(() => import("./pages.jsx").then(m => ({ default: m.PrazniciPage })));
 const ProsecnaZaradaPage = lazy(() => import("./pages.jsx").then(m => ({ default: m.ProsecnaZaradaPage })));
 const NeoporeziviPage = lazy(() => import("./pages.jsx").then(m => ({ default: m.NeoporeziviPage })));
@@ -43,6 +44,27 @@ const EmbedBrutoNeto = lazy(() => import("./Embed.jsx").then(m => ({ default: m.
 const MONTHS = ["Januar","Februar","Mart","April","Maj","Jun","Jul","Avgust","Septembar","Oktobar","Novembar","Decembar"];
 
 // ── CALCULATE ─────────────────────────────────────────────────────────────────
+// ── Parametri za početnu stranu — prate godinu primene (2026 → 2027 od 1.1.2027) ──
+// Svi brojevi u tekstu, FAQ-u i tabeli primera izvode se iz rates.js, da se ne bi
+// ručno menjali svake godine. Obračun primera je ista formula kao calculate().
+const GOD = godinaParametara();
+const frNum = (n) => Math.round(n).toLocaleString("sr-RS");
+const NT_TXT = frNum(DEFAULT_RATES.nonTaxable);
+const MINIMALAC = minimalacTekst();
+function primerObracuna(b) {
+  const R = DEFAULT_RATES;
+  const osn = Math.max(Math.min(b, R.maxBase), R.minBase);
+  const doprinosi = osn * (R.pioPct_emp + R.health_emp + R.unemp_emp) / 100;
+  const porez = Math.max(b - R.nonTaxable, 0) * R.taxRate / 100;
+  return { b, doprinosi, porez, neto: b - doprinosi - porez, bruto2: b + osn * (R.pio_er + R.health_er) / 100 };
+}
+// Bruto 1 za minimalac: 2026 — prosek 174 h (vrednost iz rates.js); 2027 — januar, 168 h.
+const MIN_PRIMER_BRUTO = GOD >= 2027
+  ? Math.round((405 * 168 - DEFAULT_RATES.nonTaxable * DEFAULT_RATES.taxRate / 100) / (1 - 0.199 - DEFAULT_RATES.taxRate / 100))
+  : REFERENCE_DATA.minimalnaZarada2026.brutoMesecno;
+const PRIMERI_BRUTO = [50000, 60000, 70000, 80000, MIN_PRIMER_BRUTO, 100000, 120000, 150000, 200000];
+const P50 = primerObracuna(50000);
+
 export function calculate(inputs, rates) {
   const { basicBruto, standardHours, overtimeH, nightH, weekendH, holidayH, fixedBonus, bonusPct, yearsOfService, minuliRadPct, transport, mealDays, mealDailyActual, regres, sickDays, sickPct, publicHolidayDays, vacationHolidayDays, unpaidDays, syndikat, syndikatPct, kredit, adminZabrana, ostaliOdbici } = inputs;
   const R = rates;
@@ -271,7 +293,7 @@ ${r.bonusAmount > 0 ? trow('Bonusi / nagrade', r.bonusAmount, '#0a7a45') : ''}
 ${trow('BRUTO 1 – Ukupna bruto zarada', r.bruto1, '#1452d6')}
 </table></div>
 <div class="sec"><div class="sh">B. Doprinosi na teret zaposlenog</div><table>
-${trow('Osnovica za doprinose', r.contribBase, '#4b5563', 'u granicama 51.297 – 732.820 RSD')}
+${trow('Osnovica za doprinose', r.contribBase, '#4b5563', `u granicama ${fmt(R.minBase)} – ${fmt(R.maxBase)} RSD`)}
 ${trow('PIO – penzijsko i invalidsko (14%)', r.pio_emp, '#f02d3a')}
 ${trow('Zdravstveno osiguranje (5,15%)', r.health_emp, '#f02d3a')}
 ${trow('Osiguranje za slučaj nezaposlenosti (0,75%)', r.unemp, '#f02d3a')}
@@ -947,7 +969,7 @@ export function CalculatorPage({ focusSection, initialTab, trackSource = "home" 
             </div>
             <SectionTitle icon="➖">Doprinosi na teret zaposlenog</SectionTitle>
             <div className="results-body">
-              <ResultRow label="Osnovica za doprinose" value={r.contribBase} sub="u granicama 51.297 – 732.820 RSD" />
+              <ResultRow label="Osnovica za doprinose" value={r.contribBase} sub={`u granicama ${fmt(rates.minBase)} – ${fmt(rates.maxBase)} RSD`} />
               <ResultRow label="PIO – penzijsko (14%)" value={-r.pio_emp} type="negative" />
               <ResultRow label="Zdravstvo (5.15%)" value={-r.health_emp} type="negative" />
               <ResultRow label="Nezaposlenost (0.75%)" value={-r.unemp} type="negative" />
@@ -1080,12 +1102,12 @@ const RouteLoader = () => <div className="route-loader" role="status">Učitavam�
 // FAQPage JSON-LD source — answers must match the visible .home-faq text below.
 const HOME_FAQ = [
   {
-    q: "Kako se obračunava zarada u Srbiji 2026?",
-    a: "Od bruto 1 zarade iz ugovora o radu oduzmu se doprinosi zaposlenog (19,90%) i porez na zaradu (10% na deo iznad neoporezivih 34.221 RSD za 2026). Rezultat je neto zarada — iznos koji zaposleni prima na račun. Kalkulator radi obračun u oba smera.",
+    q: `Kako se obračunava zarada u Srbiji ${GOD}?`,
+    a: `Od bruto 1 zarade iz ugovora o radu oduzmu se doprinosi zaposlenog (19,90%) i porez na zaradu (10% na deo iznad neoporezivih ${NT_TXT} RSD za ${GOD}). Rezultat je neto zarada — iznos koji zaposleni prima na račun. Kalkulator radi obračun u oba smera.`,
   },
   {
-    q: "Kolika je minimalna zarada u Srbiji u 2026. godini?",
-    a: "Minimalna cena rada je 371 RSD neto po radnom času (od 1. januara 2026). Mesečni neto iznos varira sa fondom sati — od 59.360 do 68.264 RSD, prosečno oko 64.554 RSD. Više u vodiču o minimalnoj zaradi 2026.",
+    q: `Kolika je minimalna zarada u Srbiji u ${GOD}. godini?`,
+    a: `Minimalna cena rada je ${MINIMALAC.cena} RSD neto po radnom času (od ${MINIMALAC.od}). Mesečni neto iznos varira sa fondom sati — ${MINIMALAC.rasponProsek}. Više u vodiču o minimalnoj zaradi ${GOD}.`,
   },
   {
     q: "Koliki su doprinosi za socijalno osiguranje?",
@@ -1108,8 +1130,8 @@ const HOME_FAQ = [
     a: "Bonus, stimulacija i 13. plata oporezuju se kao deo zarade — porez 10% i doprinosi 19,90%. Bonus se dodaje na bruto osnovicu meseca isplate. Više u članku o porezu na bonus.",
   },
   {
-    q: "Koliko iznose porez i doprinosi na zaradu 2026?",
-    a: "Porez na zaradu je 10% (na deo iznad neoporezivih 34.221 RSD). Doprinosi zaposlenog su 19,90% (PIO 14%, zdravstvo 5,15%, nezaposlenost 0,75%), a poslodavca 15,15% (PIO 10%, zdravstvo 5,15%).",
+    q: `Koliko iznose porez i doprinosi na zaradu ${GOD}?`,
+    a: `Porez na zaradu je 10% (na deo iznad neoporezivih ${NT_TXT} RSD). Doprinosi zaposlenog su 19,90% (PIO 14%, zdravstvo 5,15%, nezaposlenost 0,75%), a poslodavca 15,15% (PIO 10%, zdravstvo 5,15%).`,
   },
   {
     q: "Šta je bruto 2?",
@@ -1117,11 +1139,11 @@ const HOME_FAQ = [
   },
   {
     q: "Ako je bruto plata 50.000 dinara, koliki je neto?",
-    a: "Neto je ≈ 38.214 RSD. Doprinosi se u ovom slučaju ne obračunavaju na 50.000 RSD nego na najnižu mesečnu osnovicu od 51.297 RSD, pa iznose 10.208 RSD, a porez je 1.578 RSD (10% na deo iznad neoporezivih 34.221 RSD).",
+    a: `Neto je ≈ ${frNum(P50.neto)} RSD. Doprinosi se u ovom slučaju ne obračunavaju na 50.000 RSD nego na najnižu mesečnu osnovicu od ${frNum(DEFAULT_RATES.minBase)} RSD, pa iznose ${frNum(P50.doprinosi)} RSD, a porez je ${frNum(P50.porez)} RSD (10% na deo iznad neoporezivih ${NT_TXT} RSD).`,
   },
   {
     q: "Da li se porez plaća na ceo bruto iznos zarade?",
-    a: "Ne. Porez od 10% plaća se samo na deo bruto 1 zarade iznad neoporezivog iznosa (34.221 RSD za 2026). Doprinosi zaposlenog (19,90%), za razliku od poreza, obračunavaju se na celu bruto 1 zaradu.",
+    a: `Ne. Porez od 10% plaća se samo na deo bruto 1 zarade iznad neoporezivog iznosa (${NT_TXT} RSD za ${GOD}). Doprinosi zaposlenog (19,90%), za razliku od poreza, obračunavaju se na celu bruto 1 zaradu.`,
   },
   {
     q: "Da li bruto zarada uključuje doprinose poslodavca?",
@@ -1172,11 +1194,11 @@ function EmbedOffer() {
 
 function HomePage() {
   useSeo({
-    title: "Bruto u neto kalkulator 2026 — obračun plate | PlatniListić",
-    description: "Unesite bruto i odmah vidite neto — porez, doprinosi i minuli rad za 2026. Obračun u oba smera, PDF platni listić i PPP-PD XML. Besplatno, bez registracije.",
+    title: `Bruto u neto kalkulator ${GOD} — obračun plate | PlatniListić`,
+    description: `Unesite bruto i odmah vidite neto — porez, doprinosi i minuli rad za ${GOD}. Obračun u oba smera, PDF platni listić i PPP-PD XML. Besplatno, bez registracije.`,
     path: "/",
     jsonLd: webAppLd({
-      name: "PlatniListić — Bruto u neto kalkulator, Srbija 2026",
+      name: `PlatniListić — Bruto u neto kalkulator, Srbija ${GOD}`,
       description: "Besplatan online bruto u neto kalkulator za Srbiju: obračun plate u oba smera, porez, doprinosi, prekovremeni i minuli rad, bolovanje, otpremnina i PDF platni listić.",
       path: "/",
     }),
@@ -1194,10 +1216,10 @@ function HomePage() {
         </div>
       </header>
       <section className="home-intro">
-        <h1 className="home-intro-title">Bruto u neto kalkulator 2026 — obračun plate za Srbiju</h1>
+        <h1 className="home-intro-title">Bruto u neto kalkulator {GOD} — obračun plate za Srbiju</h1>
         <FreshnessStamp date="septembar 2026." />
         <p>
-          Besplatan <strong>bruto u neto kalkulator</strong> za obračun plate u Srbiji u 2026. godini.
+          Besplatan <strong>bruto u neto kalkulator</strong> za obračun plate u Srbiji u {GOD}. godini.
           Izračunajte porez na zaradu, doprinose, prekovremeni i minuli rad, bolovanje, otpremninu
           i regres — u oba smera obračuna. Rezultat preuzimate kao PDF platni listić i PPP-PD XML
           datoteku.
@@ -1205,7 +1227,7 @@ function HomePage() {
         <p>
           Obračun zarade u Srbiji polazi od <strong>bruto 1</strong> iznosa iz ugovora o radu. Od njega
           se oduzimaju doprinosi zaposlenog (19,90%) i porez na zaradu (10% na deo iznad neoporezivog
-          iznosa od 34.221 RSD za 2026), čime se dobija <strong>neto zarada</strong> — iznos koji
+          iznosa od {NT_TXT} RSD za {GOD}), čime se dobija <strong>neto zarada</strong> — iznos koji
           zaposleni prima na račun. Za tačan iznos sa svim uvećanjima i odbicima koristite
           kalkulator ispod.
         </p>
@@ -1235,16 +1257,17 @@ function HomePage() {
           <li><a href="/minimalna-zarada">Minimalna zarada 2026</a></li>
           <li><a href="/prosecna-zarada">Prosečna zarada u Srbiji</a></li>
           <li><a href="/radni-dani-2026">Radni dani 2026</a></li>
+          <li><a href="/radni-dani-2027">Radni dani 2027</a></li>
           <li><a href="/praznici-2026">Praznici 2026</a></li>
           <li><a href="/softver-po-meri">Sajtovi i softver po meri za male firme</a></li>
         </ul>
       </nav>
-      <section className="home-seo" aria-label="Kako se obračunava zarada 2026">
-        <h2>Kako se obračunava zarada u Srbiji 2026 — korak po korak</h2>
+      <section className="home-seo" aria-label={`Kako se obračunava zarada ${GOD}`}>
+        <h2>Kako se obračunava zarada u Srbiji {GOD} — korak po korak</h2>
         <p>Obračun zarade polazi od <strong>bruto 1</strong> iznosa iz ugovora o radu. Korak 1: na celu bruto 1 zaradu obračunavaju se doprinosi zaposlenog — PIO {DEFAULT_RATES.pioPct_emp}%, zdravstvo {DEFAULT_RATES.health_emp.toLocaleString("sr-RS")}% i nezaposlenost {DEFAULT_RATES.unemp_emp.toLocaleString("sr-RS")}%, ukupno 19,90%. Korak 2: poreska osnovica je bruto 1 umanjen za neoporezivi iznos od {DEFAULT_RATES.nonTaxable.toLocaleString("sr-RS")} RSD. Korak 3: porez na zaradu je {DEFAULT_RATES.taxRate}% te osnovice. Korak 4: neto = bruto 1 − doprinosi − porez. Rezultat je iznos koji zaposleni prima na račun.</p>
-        <h2>Parametri obračuna zarade 2026</h2>
-        <table className="ref-table" aria-label="Parametri obračuna zarade 2026">
-          <thead><tr><th>Parametar</th><th>Vrednost 2026</th></tr></thead>
+        <h2>Parametri obračuna zarade {GOD}</h2>
+        <table className="ref-table" aria-label={`Parametri obračuna zarade ${GOD}`}>
+          <thead><tr><th>Parametar</th><th>Vrednost {GOD}</th></tr></thead>
           <tbody>
             <tr><td>Porez na zaradu</td><td>{DEFAULT_RATES.taxRate}% (na deo iznad neoporezivog)</td></tr>
             <tr><td>Neoporezivi iznos</td><td>{DEFAULT_RATES.nonTaxable.toLocaleString("sr-RS")} RSD</td></tr>
@@ -1258,23 +1281,20 @@ function HomePage() {
         <p>Porez na zaradu uređuje Zakon o porezu na dohodak građana (stopa {DEFAULT_RATES.taxRate}%, neoporezivi iznos utvrđen izmenama zakona, „Sl. glasnik RS" br. 109/2025), a doprinose za obavezno socijalno osiguranje Zakon o doprinosima za obavezno socijalno osiguranje, koji propisuje stope za PIO, zdravstveno osiguranje i osiguranje za slučaj nezaposlenosti, kao i najnižu i najvišu mesečnu osnovicu doprinosa. Iznose osnovica za tekuću godinu objavljuje CROSO, dok neoporezivi iznos zarade usklađuje Ministarstvo finansija godišnjim indeksiranjem.</p>
         <h2>Bruto 1, bruto 2 i neto — u čemu je razlika</h2>
         <p><strong>Bruto 1</strong> je ugovorena zarada i osnovica za porez i doprinose zaposlenog. <strong>Neto</strong> je iznos na račun. <strong>Bruto 2</strong> je bruto 1 uvećan za doprinose na teret poslodavca ({(DEFAULT_RATES.pio_er + DEFAULT_RATES.health_er).toLocaleString("sr-RS")}%) i predstavlja stvaran trošak rada. Detaljan obračun radite kroz kalkulator na vrhu ove strane, a obrnuti smer kroz <a href="/neto-bruto">neto u bruto kalkulator</a>.</p>
-        <h2>Tabela: bruto u neto za 2026 — primeri obračuna</h2>
+        <h2>Tabela: bruto u neto za {GOD} — primeri obračuna</h2>
         <p>Obračun po važećoj formuli za najčešće iznose zarada (neto zaokružen):</p>
-        <table className="ref-table" aria-label="Tabela bruto u neto 2026 — primeri obračuna">
+        <table className="ref-table" aria-label={`Tabela bruto u neto ${GOD} — primeri obračuna`}>
           <thead><tr><th>Bruto 1 (RSD)</th><th>Doprinosi</th><th>Porez</th><th>Neto ≈</th><th>Bruto 2 ≈</th></tr></thead>
           <tbody>
-            <tr><td>50.000</td><td>10.208</td><td>1.578</td><td>38.214</td><td>57.575</td></tr>
-            <tr><td>60.000</td><td>11.940</td><td>2.578</td><td>45.482</td><td>69.090</td></tr>
-            <tr><td>70.000</td><td>13.930</td><td>3.578</td><td>52.492</td><td>80.605</td></tr>
-            <tr><td>80.000</td><td>15.920</td><td>4.578</td><td>59.502</td><td>92.120</td></tr>
-            <tr><td>87.207 (minimalac)</td><td>17.354</td><td>5.299</td><td>64.554</td><td>100.419</td></tr>
-            <tr><td>100.000</td><td>19.900</td><td>6.578</td><td>73.522</td><td>115.150</td></tr>
-            <tr><td>120.000</td><td>23.880</td><td>8.578</td><td>87.542</td><td>138.180</td></tr>
-            <tr><td>150.000</td><td>29.850</td><td>11.578</td><td>108.572</td><td>172.725</td></tr>
-            <tr><td>200.000</td><td>39.800</td><td>16.578</td><td>143.622</td><td>230.300</td></tr>
+            {PRIMERI_BRUTO.map((b) => {
+              const p = primerObracuna(b);
+              return (
+                <tr key={b}><td>{frNum(b)}{b === MIN_PRIMER_BRUTO ? (GOD >= 2027 ? " (minimalac, januar)" : " (minimalac)") : ""}</td><td>{frNum(p.doprinosi)}</td><td>{frNum(p.porez)}</td><td>{frNum(p.neto)}</td><td>{frNum(p.bruto2)}</td></tr>
+              );
+            })}
           </tbody>
         </table>
-        <p className="home-examples-note">Kod bruto 1 ispod najniže mesečne osnovice ({DEFAULT_RATES.minBase.toLocaleString("sr-RS")} RSD) doprinosi se obračunavaju na tu osnovicu, a ne na stvarni bruto — zato je kod 50.000 RSD doprinos 10.208, a ne 9.950 RSD. Iznosi su zaokruženi; za tačan obračun unesite svoju zaradu u kalkulator iznad.</p>
+        <p className="home-examples-note">Kod bruto 1 ispod najniže mesečne osnovice ({DEFAULT_RATES.minBase.toLocaleString("sr-RS")} RSD) doprinosi se obračunavaju na tu osnovicu, a ne na stvarni bruto — zato je kod 50.000 RSD doprinos {frNum(P50.doprinosi)}, a ne {frNum(50000 * 0.199)} RSD. Iznosi su zaokruženi; za tačan obračun unesite svoju zaradu u kalkulator iznad.</p>
         <h2>Česte greške u obračunu bruto u neto</h2>
         <ul>
           <li>Primena poreza na celu bruto zaradu umesto samo na deo iznad neoporezivih {DEFAULT_RATES.nonTaxable.toLocaleString("sr-RS")} RSD — porez se plaća samo na poresku osnovicu (bruto 1 − neoporezivi iznos), nikad na ceo bruto 1.</li>
@@ -1291,19 +1311,19 @@ function HomePage() {
       <section className="home-faq" aria-label="Česta pitanja o obračunu zarade">
         <h2 className="home-faq-title">Česta pitanja — obračun zarade</h2>
         <div className="home-faq-item">
-          <h3>Kako se obračunava zarada u Srbiji 2026?</h3>
+          <h3>Kako se obračunava zarada u Srbiji {GOD}?</h3>
           <p>
             Od bruto 1 zarade iz ugovora o radu oduzmu se doprinosi zaposlenog (19,90%) i porez na
-            zaradu (10% na deo iznad neoporezivih 34.221 RSD za 2026). Rezultat je neto zarada —
+            zaradu (10% na deo iznad neoporezivih {NT_TXT} RSD za {GOD}). Rezultat je neto zarada —
             iznos koji zaposleni prima na račun. Kalkulator radi obračun u oba smera.
           </p>
         </div>
         <div className="home-faq-item">
-          <h3>Kolika je minimalna zarada u Srbiji u 2026. godini?</h3>
+          <h3>Kolika je minimalna zarada u Srbiji u {GOD}. godini?</h3>
           <p>
-            Minimalna cena rada je 371 RSD neto po radnom času (od 1. januara 2026). Mesečni neto
-            iznos varira sa fondom sati — od 59.360 do 68.264 RSD, prosečno oko 64.554 RSD. Više u
-            vodiču o <a href="/minimalna-zarada">minimalnoj zaradi 2026</a>.
+            Minimalna cena rada je {MINIMALAC.cena} RSD neto po radnom času (od {MINIMALAC.od}). Mesečni neto
+            iznos varira sa fondom sati — {MINIMALAC.rasponProsek}. Više u
+            vodiču o <a href="/minimalna-zarada">minimalnoj zaradi {GOD}</a>.
           </p>
         </div>
         <div className="home-faq-item">
@@ -1347,9 +1367,9 @@ function HomePage() {
           </p>
         </div>
         <div className="home-faq-item">
-          <h3>Koliko iznose porez i doprinosi na zaradu 2026?</h3>
+          <h3>Koliko iznose porez i doprinosi na zaradu {GOD}?</h3>
           <p>
-            Porez na zaradu je 10% (na deo iznad neoporezivih 34.221 RSD). Doprinosi zaposlenog su
+            Porez na zaradu je 10% (na deo iznad neoporezivih {NT_TXT} RSD). Doprinosi zaposlenog su
             19,90% (PIO 14%, zdravstvo 5,15%, nezaposlenost 0,75%), a poslodavca 15,15% (PIO 10%,
             zdravstvo 5,15%).
           </p>
@@ -1364,16 +1384,16 @@ function HomePage() {
         <div className="home-faq-item">
           <h3>Ako je bruto plata 50.000 dinara, koliki je neto?</h3>
           <p>
-            Neto je ≈ 38.214 RSD. Doprinosi se u ovom slučaju ne obračunavaju na 50.000 RSD nego na
-            najnižu mesečnu osnovicu od 51.297 RSD, pa iznose 10.208 RSD, a porez je 1.578 RSD
-            (10% na deo iznad neoporezivih 34.221 RSD).
+            Neto je ≈ {frNum(P50.neto)} RSD. Doprinosi se u ovom slučaju ne obračunavaju na 50.000 RSD nego na
+            najnižu mesečnu osnovicu od {frNum(DEFAULT_RATES.minBase)} RSD, pa iznose {frNum(P50.doprinosi)} RSD, a porez je {frNum(P50.porez)} RSD
+            (10% na deo iznad neoporezivih {NT_TXT} RSD).
           </p>
         </div>
         <div className="home-faq-item">
           <h3>Da li se porez plaća na ceo bruto iznos zarade?</h3>
           <p>
             Ne. Porez od 10% plaća se samo na deo bruto 1 zarade iznad neoporezivog iznosa
-            (34.221 RSD za 2026). Doprinosi zaposlenog (19,90%), za razliku od poreza, obračunavaju
+            ({NT_TXT} RSD za {GOD}). Doprinosi zaposlenog (19,90%), za razliku od poreza, obračunavaju
             se na celu bruto 1 zaradu.
           </p>
         </div>
@@ -1538,6 +1558,7 @@ export default function App() {
                 fallback covers SPA navigation that reaches the router before Vercel. */}
             <Route path="/minimalna-zarada-2026" element={<Navigate to="/minimalna-zarada" replace />} />
             <Route path="/radni-dani-2026" element={<Suspense fallback={<RouteLoader />}><RadniDaniPage /></Suspense>} />
+            <Route path="/radni-dani-2027" element={<Suspense fallback={<RouteLoader />}><RadniDani2027Page /></Suspense>} />
             <Route path="/praznici-2026" element={<Suspense fallback={<RouteLoader />}><PrazniciPage /></Suspense>} />
             <Route path="/prosecna-zarada" element={<Suspense fallback={<RouteLoader />}><ProsecnaZaradaPage /></Suspense>} />
             <Route path="/neoporezivi-iznos-2026" element={<Suspense fallback={<RouteLoader />}><NeoporeziviPage /></Suspense>} />

@@ -28,10 +28,10 @@ Sistem socijalnog osiguranja u Srbiji finansira se putem doprinosa koje plaćaju
 
 Doprinosi se ne računaju na celu zaradu bez ograničenja. Postoje zakonski limiti:
 
-- **Najniža mesečna osnovica**: 51.297 RSD (za 2026)
-- **Najviša mesečna osnovica**: 732.820 RSD (za 2026)
+- **Najniža mesečna osnovica**: 51.297 RSD (za 2026), 57.172 RSD (za 2027)
+- **Najviša mesečna osnovica**: 732.820 RSD (za 2026), 816.740 RSD (za 2027)
 
-Ako zaposleni prima zaradu ispod najniže osnovice, doprinosi se ipak računaju na 51.297 RSD. Ako prima iznad najviše, doprinosi se računaju samo do 732.820 RSD.
+Ako zaposleni prima zaradu ispod najniže osnovice, doprinosi se ipak računaju na tu osnovicu (u 2026. 51.297 RSD, u 2027. 57.172 RSD). Ako prima iznad najviše, doprinosi se računaju samo do najviše osnovice (u 2026. 732.820 RSD, u 2027. 816.740 RSD). Nove osnovice za 2027. objavljene su u „Sl. glasniku RS“, br. 123/2026, i primenjuju se od 1. januara 2027.
 
 ## Šta dobijate uplatom doprinosa?
 

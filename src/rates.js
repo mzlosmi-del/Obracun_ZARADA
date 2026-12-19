@@ -20,6 +20,33 @@ export function getNonTaxable() {
   return NEOPOREZIVI_IZNOS[2025];
 }
 
+// Najniža / najviša MESEČNA osnovica doprinosa po godini primene (ZDOSO čl. 37 i 42).
+// 2026: 51.297 / 732.820. 2027: 57.172 / 816.740 — „Sl. glasnik RS" 123/2026 (11.12.2026),
+// važi 1.1–31.12.2027; najviša godišnja osnovica 2027 = 9.800.880 (provereno na Paragrafu).
+// Isti princip kao getNonTaxable(): bira se po tekućem datumu (godina primene).
+export const OSNOVICE_DOPRINOSA = {
+  2026: { min: 51297, max: 732820 },
+  2027: { min: 57172, max: 816740 },
+};
+
+// Godina čiji se parametri prikazuju/koriste sada (2026 do 31.12, 2027 od 1.1.2027).
+export function godinaParametara() {
+  return new Date().getFullYear() >= 2027 ? 2027 : 2026;
+}
+
+export function getContribBases() {
+  return OSNOVICE_DOPRINOSA[godinaParametara()];
+}
+
+// Minimalna cena rada za tekuću godinu primene — tekst za strane koje nisu vezane za 2026.
+// 2027: nema „prosečnog“ meseca (nijedan mesec nema 174 h), zato samo raspon 160–184 h.
+export function minimalacTekst() {
+  if (godinaParametara() >= 2027) {
+    return { cena: 405, od: "1. januara 2027", raspon: "od 64.800 do 74.520 RSD", rasponProsek: "od 64.800 do 74.520 RSD" };
+  }
+  return { cena: 371, od: "1. januara 2026", raspon: "od 59.360 do 68.264 RSD", rasponProsek: "od 59.360 do 68.264 RSD, prosečno oko 64.554 RSD" };
+}
+
 export const DEFAULT_RATES = {
   taxRate: 10,
   nonTaxable: getNonTaxable(),
@@ -36,8 +63,8 @@ export const DEFAULT_RATES = {
   // uz Paragraf (tekst čl. 108) i Propisi.net (primer 100%+110%=210%). Ranije je greškom
   // stajalo 26% (kao za prekovremeni/noćni/vikend), što je ispravljeno.
   holidayCoef: 110,
-  minBase: 51297,
-  maxBase: 732820,
+  minBase: getContribBases().min,
+  maxBase: getContribBases().max,
   mealDaily: 1490,
   transportMax: 5782,
   minWage: 87207,
@@ -110,19 +137,26 @@ export const REFERENCE_DATA = {
   // Praznici za 2027. se OVDE ne navode dok se datumi ne provere uz Zakon o državnim i
   // drugim praznicima (datum Vaskrsa + pravilo pomeranja kada praznik padne u nedelju).
   radniDani2027: [
-    { mesec: "Januar", radniDani: 21, radniSati: 168 },
-    { mesec: "Februar", radniDani: 20, radniSati: 160 },
-    { mesec: "Mart", radniDani: 23, radniSati: 184 },
-    { mesec: "April", radniDani: 22, radniSati: 176 },
-    { mesec: "Maj", radniDani: 21, radniSati: 168 },
-    { mesec: "Jun", radniDani: 22, radniSati: 176 },
-    { mesec: "Jul", radniDani: 22, radniSati: 176 },
-    { mesec: "Avgust", radniDani: 22, radniSati: 176 },
-    { mesec: "Septembar", radniDani: 22, radniSati: 176 },
-    { mesec: "Oktobar", radniDani: 21, radniSati: 168 },
-    { mesec: "Novembar", radniDani: 22, radniSati: 176 },
-    { mesec: "Decembar", radniDani: 23, radniSati: 184 },
+    { mesec: "Januar", radniDani: 21, radniSati: 168, praznici: "1. i 7. januar (2. januar je subota)", bezPraznika: 19 },
+    { mesec: "Februar", radniDani: 20, radniSati: 160, praznici: "15. i 16. februar (Sretenje)", bezPraznika: 18 },
+    { mesec: "Mart", radniDani: 23, radniSati: 184, praznici: "—", bezPraznika: 23 },
+    { mesec: "April", radniDani: 22, radniSati: 176, praznici: "30. april (Veliki petak)", bezPraznika: 21 },
+    { mesec: "Maj", radniDani: 21, radniSati: 168, praznici: "3. maj (Vaskršnji ponedeljak) i 4. maj (preneti dan za Praznik rada)", bezPraznika: 19 },
+    { mesec: "Jun", radniDani: 22, radniSati: 176, praznici: "—", bezPraznika: 22 },
+    { mesec: "Jul", radniDani: 22, radniSati: 176, praznici: "—", bezPraznika: 22 },
+    { mesec: "Avgust", radniDani: 22, radniSati: 176, praznici: "—", bezPraznika: 22 },
+    { mesec: "Septembar", radniDani: 22, radniSati: 176, praznici: "—", bezPraznika: 22 },
+    { mesec: "Oktobar", radniDani: 21, radniSati: 168, praznici: "—", bezPraznika: 21 },
+    { mesec: "Novembar", radniDani: 22, radniSati: 176, praznici: "11. novembar (Dan primirja)", bezPraznika: 21 },
+    { mesec: "Decembar", radniDani: 23, radniSati: 184, praznici: "—", bezPraznika: 23 },
   ],
+  // Praznici 2027 koji padaju na radni dan (pon–pet): 8 dana — 1. i 7. januar, 15. i 16. februar,
+  // 30. april, 3. i 4. maj, 11. novembar. Izvedeno 20.12.2026 iz Zakona o državnim i drugim
+  // praznicima (čl. 1a, 2 i 3a): pravoslavni Vaskrs 2027 je 2. maja (nedelja), pa su Veliki petak
+  // 30. aprila i Vaskršnji ponedeljak 3. maja; drugi dan Praznika rada (2. maj) pada u nedelju,
+  // a pošto je ponedeljak 3. maj već neradan, prenosi se na utorak 4. maj. 2. januar je subota,
+  // 1. maj subota. Podudara se sa pet nezavisnih kalendara (Danas, Odredba, PitajKnjigovođu,
+  // WebInfo, 105.rs) — ako Vlada/Ministarstvo objave drugačije, ispraviti ovde.
   // Godišnji porez na dohodak građana — dohodak ostvaren u 2025 (prijava do 15.5.2026).
   // VERIFIKOVANO 13.7.2026 uz Poreski informator PU (april 2026) i Objašnjenje MF od
   // 30.3.2026: prosečna godišnja zarada 2025 (RZS) 1.813.032; cenzus = 3× = 5.439.096;

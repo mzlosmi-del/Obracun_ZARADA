@@ -2,7 +2,7 @@
 #
 # WHY THIS EXISTS
 # Several pages bake the current month into their HTML at prerender time
-# (/minimalna-zarada, /radni-dani-2026, /blog/porodiljsko-odsustvo,
+# (/minimalna-zarada, /radni-dani-2026, /radni-dani-2027, /blog/porodiljsko-odsustvo,
 # /blog/kako-se-obracunava-penzija). React re-computes the month on hydration,
 # so a browser always looks correct — but Googlebot reads the prerendered HTML,
 # which keeps last month's name until the next deploy.

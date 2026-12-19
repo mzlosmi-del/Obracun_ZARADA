@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useSeo } from "./seo.jsx";
+import { DEFAULT_RATES, godinaParametara, minimalacTekst } from "./rates.js";
 
 const SITE_URL = "https://www.platnilistic.rs";
 
@@ -52,13 +53,13 @@ export function ONama({ onBack }) {
           <li><strong>Uredbe Vlade Srbije</strong> o minimalnoj zaradi i neoporezivim iznosima — objavljuju se u <a href="https://www.slglasnik.com/" target="_blank" rel="noopener noreferrer">Službenom glasniku</a></li>
         </ul>
 
-        <h2>Aktuelni parametri (2026)</h2>
+        <h2>Aktuelni parametri ({godinaParametara()})</h2>
         <p>Kalkulator automatski koristi parametre koji važe u skladu sa kalendarskim periodom:</p>
         <ul>
-          <li>Neoporezivi iznos: 28.423 RSD (do 31.01.2026.) → 34.221 RSD (od 01.02.2026.)</li>
-          <li>Minimalna cena rada (od 01/2026): 371 RSD neto po radnom času (mesečno ~59.360–68.264 RSD neto)</li>
-          <li>Najniža mesečna osnovica za doprinose: 51.297 RSD</li>
-          <li>Najviša mesečna osnovica za doprinose: 732.820 RSD</li>
+          <li>Neoporezivi iznos zarade: {DEFAULT_RATES.nonTaxable.toLocaleString("sr-RS")} RSD</li>
+          <li>Minimalna cena rada (od {minimalacTekst().od}): {minimalacTekst().cena} RSD neto po radnom času (mesečno {minimalacTekst().raspon} neto)</li>
+          <li>Najniža mesečna osnovica za doprinose: {DEFAULT_RATES.minBase.toLocaleString("sr-RS")} RSD</li>
+          <li>Najviša mesečna osnovica za doprinose: {DEFAULT_RATES.maxBase.toLocaleString("sr-RS")} RSD</li>
           <li>Maksimalan neoporezivi iznos prevoza: 5.782 RSD</li>
         </ul>
         <p>Sve stope i parametre korisnik može i ručno menjati u kartici „Stope" — što je korisno za obračun ranijih perioda ili specifičnih kategorija zaposlenih.</p>
