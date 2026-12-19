@@ -1462,8 +1462,13 @@ export default function App() {
     { path: "/blog", icon: "📰", label: "Blog" },
   ];
 
+  // The landing page is a full-width scroll story with its own header and footer,
+  // so the calculator sidebar and the mobile topbar stand down on that route.
+  const bare = location.pathname.replace(/\/$/, "") === LEAD_PATH;
+
   return (
-    <div className="layout">
+    <div className={bare ? "layout layout-bare" : "layout"}>
+      {!bare && <>
       <div className={`sidebar-overlay ${sidebarOpen ? 'open' : ''}`} onClick={() => setSidebarOpen(false)} aria-hidden={!sidebarOpen} />
 
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`} aria-label="Glavna navigacija">
@@ -1501,15 +1506,16 @@ export default function App() {
           </div>
         </div>
       </aside>
+      </>}
 
       <main className="main">
-        <div className="topbar">
+        {!bare && <div className="topbar">
           <Link className="topbar-brand" to="/" aria-label="PlatniListić — početna strana">
             <img src="/logo.svg" alt="" width="32" height="32" decoding="async" />
             <div className="topbar-title">Platni<span>Listić</span></div>
           </Link>
           <button className="menu-btn" onClick={() => setSidebarOpen(true)} aria-label="Otvori meni" aria-expanded={sidebarOpen}>☰</button>
-        </div>
+        </div>}
 
         <div className="main-inner">
           <Routes>
@@ -1538,7 +1544,7 @@ export default function App() {
             <Route path="/stope-doprinosa-2026" element={<Suspense fallback={<RouteLoader />}><StopeDoprinosaPage /></Suspense>} />
             <Route path="/blog" element={<Suspense fallback={<RouteLoader />}><BlogList /></Suspense>} />
             <Route path="/blog/:slug" element={<Suspense fallback={<RouteLoader />}><BlogPostRoute /></Suspense>} />
-            <Route path="/softver-po-meri" element={<Suspense fallback={<RouteLoader />}><SoftverPoMeriPage /></Suspense>} />
+            <Route path="/softver-po-meri" element={<Suspense fallback={<div style={{ minHeight: "100vh", background: "#1452d6" }} />}><SoftverPoMeriPage /></Suspense>} />
             <Route path="/o-nama" element={<Suspense fallback={<RouteLoader />}><ONama onBack={() => navigate("/")} /></Suspense>} />
             <Route path="/privatnost" element={<Suspense fallback={<RouteLoader />}><PolitikaPrivatnosti onBack={() => navigate("/")} /></Suspense>} />
             <Route path="/uslovi" element={<Suspense fallback={<RouteLoader />}><UsloviKoriscenja onBack={() => navigate("/")} /></Suspense>} />

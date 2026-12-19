@@ -42,7 +42,7 @@ const EVENTS = {
   // The "promo-*" labels are the hints in src/WebsitePromo.jsx, which took over
   // the job-ad slots on 17.11.2026 and promote the combined offer (sajtovi +
   // softver po meri).
-  lead_form_open:      ["payslip", "results", "rates", "ppppd", "hero", "promo-kalkulator", "promo-blog"],
+  lead_form_open:      ["payslip", "results", "rates", "ppppd", "hero", "header", "flow", "promo-kalkulator", "promo-blog"],
   lead_submit:         ["modal", "page"],
   // Clicked through to the /softver-po-meri case study. The blog details are
   // the allowlisted post ids from src/software.js — fixed slugs, never a typed
@@ -55,6 +55,13 @@ const EVENTS = {
     "blog-frilenser-pausalac-firma", "blog-porez-na-bonus", "blog-registracija-doo",
     "promo-kalkulator", "promo-blog", "promo-sidebar", "promo-sticky", "promo-banner",
   ],
+  // The scroll story on /softver-po-meri (redesign 19.12.2026). flow_end = the
+  // visitor reached the last slide (once per session); flow_pick = which problem
+  // they chose there. Fixed ids from PICKS in src/SoftverPoMeri.jsx.
+  // On this page lead_form_open means "clicked a button that jumps to the form":
+  // hero (first slide), header, flow (last slide).
+  flow_end:            [],
+  flow_pick:           ["porudzbine", "fakture", "zalihe", "zarada", "rokovi", "sajt"],
   // Embeddable calculator test (Q4 2026). No details: which domain embeds us is
   // read from Vercel Analytics referrers on /embed/bruto-neto, never sent here.
   embed_copy:          [],  // copied the snippet on the homepage (once per session)

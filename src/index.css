@@ -78,6 +78,9 @@ body { background: var(--bg); color: var(--text); font-family: var(--sans); min-
 /* ── MAIN CONTENT ── */
 .main { margin-left: var(--sidebar-w); flex: 1; min-width: 0; }
 .main-inner { max-width: 1060px; padding: 28px 24px 60px; }
+/* /softver-po-meri: full-width landing page without sidebar or topbar (App.jsx). */
+.layout-bare .main { margin-left: 0; }
+.layout-bare .main-inner { max-width: none; padding: 0; }
 
 /* ── PAGE HEADER ── */
 .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; gap: 16px; flex-wrap: wrap; }
@@ -662,54 +665,6 @@ body.sidebar-open .promo-sticky { display: none !important; }
 .pro-cta-proof { margin-top: 8px !important; font-size: 13px !important; }
 .pro-cta-proof a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px solid #c8d8ff; }
 .pro-cta-proof a:hover { border-bottom-color: var(--accent); }
-
-.sw-page { max-width: 780px; margin: 0 auto; }
-.sw-hero { background: linear-gradient(135deg, #0e3aa8 0%, #1452d6 100%); border-radius: 16px; padding: 40px; color: #fff; }
-@media (max-width: 700px) { .sw-hero { padding: 28px 20px; } }
-.sw-h1 { font-size: clamp(24px, 4vw, 36px); font-weight: 800; letter-spacing: -0.8px; line-height: 1.15; color: #fff; margin: 0 0 14px; }
-.sw-lede { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.88); margin: 0 0 22px; max-width: 60ch; }
-.sw-hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-.sw-btn-primary { background: #fff; color: var(--accent); border: none; border-radius: 10px; padding: 13px 22px; font-family: var(--sans); font-size: 14px; font-weight: 700; cursor: pointer; transition: transform 0.2s, background-color 0.2s; }
-.sw-btn-primary:hover { background: #f0f4ff; transform: translateY(-1px); }
-.sw-btn-ghost { color: rgba(255,255,255,0.92); font-size: 13px; font-weight: 600; text-decoration: none; padding: 13px 6px; }
-.sw-btn-ghost:hover { color: #fff; }
-
-.sw-story, .sw-signs, .sw-steps, .sw-who, .sw-faq, .sw-scope { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px 36px; margin-top: 20px; }
-@media (max-width: 700px) { .sw-story, .sw-signs, .sw-steps, .sw-who, .sw-faq, .sw-scope { padding: 24px 20px; } }
-.sw-tag { font-family: var(--sans); font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
-.sw-page h2 { font-size: clamp(18px, 2.4vw, 23px); font-weight: 800; letter-spacing: -0.4px; line-height: 1.25; color: var(--text); margin: 30px 0 12px; }
-.sw-story > h2:first-of-type, .sw-signs h2, .sw-steps h2, .sw-who h2, .sw-faq h2, .sw-scope h2 { margin-top: 0; }
-/* Scope the grey prose colour to the WHITE cards. Do not widen this back to
-   `.sw-page p` — it outranks .sw-lede/.lead-body and paints them grey on blue. */
-.sw-story p, .sw-signs p, .sw-steps p, .sw-who p, .sw-faq p, .sw-scope p { font-size: 15px; line-height: 1.75; color: var(--text2); margin: 0 0 14px; }
-.sw-pull { font-size: 18px !important; font-weight: 700; color: var(--text) !important; border-left: 3px solid var(--accent); padding-left: 16px; margin: 20px 0 !important; line-height: 1.5 !important; }
-.sw-note { font-size: 13px !important; color: var(--text3) !important; background: var(--surface2); border-radius: 10px; padding: 14px 16px; margin-top: 20px !important; }
-.sw-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-.sw-list li { font-size: 15px; line-height: 1.7; color: var(--text2); background: var(--accent-light); border-radius: 12px; padding: 16px 18px; }
-.sw-list strong { color: var(--text); }
-.sw-check { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; }
-.sw-check li { position: relative; padding-left: 30px; font-size: 15px; line-height: 1.65; color: var(--text2); }
-.sw-check li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 800; }
-.sw-signs-foot { font-weight: 600; color: var(--text) !important; }
-.sw-scope a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px solid #c8d8ff; }
-.sw-scope a:hover { border-bottom-color: var(--accent); }
-.sw-scope .sw-check { margin-bottom: 16px; }
-.sw-steplist { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; counter-reset: sw; }
-.sw-steplist li { display: flex; gap: 14px; align-items: flex-start; font-size: 15px; line-height: 1.7; color: var(--text2); }
-.sw-step-n { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-.sw-steplist strong { color: var(--text); }
-.sw-faq-item { border-top: 1px solid var(--border); padding: 14px 0; }
-.sw-faq-item:first-of-type { border-top: none; padding-top: 0; }
-.sw-faq-item summary { font-size: 15px; font-weight: 700; color: var(--text); cursor: pointer; list-style: none; padding-right: 24px; position: relative; }
-.sw-faq-item summary::-webkit-details-marker { display: none; }
-.sw-faq-item summary::after { content: "+"; position: absolute; right: 0; top: -2px; font-size: 20px; font-weight: 400; color: var(--accent); }
-.sw-faq-item[open] summary::after { content: "–"; }
-.sw-faq-item p { margin: 10px 0 0; font-size: 14px; }
-.sw-page .lead-section { margin-top: 20px; }
-.sw-web .web-promo-stats { margin: 4px 0 18px; }
-.sw-web .web-promo-stat { background: var(--accent-light); border-color: #c9d8fb; }
-.sw-web .web-promo-source { margin: 0 0 16px; }
-.sw-offer li a { display: inline-block; margin-top: 6px; color: var(--accent); font-weight: 700; text-decoration: none; }
 
 /* ── PRO CTA actions + blog software CTA ───────────────────────────────────
    The page is the primary action (the story sells); the form is secondary. */
