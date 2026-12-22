@@ -39,6 +39,18 @@ import "./softver.css";
 
 const FAQ = [
   {
+    q: "Šta je softver po meri i čemu služi maloj firmi?",
+    a: "Softver po meri je alat napravljen za način na koji vaša firma stvarno radi, a ne obrnuto. Najčešće zamenjuje Excel tabele i beležnice: evidencija porudžbina i radnih naloga, spisak kupaca, zaliha i izveštaj za vlasnika, uz prava pristupa po ulozi.",
+  },
+  {
+    q: "Mogu li da naručim i sajt i poslovni softver kod istog izvođača?",
+    a: "Da. Počnete sajtom koji donosi upite, a kasnije se na isti sajt dodaju katalog, poručivanje ili alat po meri. Jedna osoba radi i jedno i drugo, pa nema prepričavanja između agencije i programera.",
+  },
+  {
+    q: "Zašto softver po meri, a ne gotov program ili Excel?",
+    a: "Gotov program često traži da se prilagodite njemu, a Excel puca kada ga koristi više ljudi. Alat po meri pokriva samo ono mesto na kom se gubi vreme ili se posao zagubi, a ostalo ostavlja kako jeste.",
+  },
+  {
     q: "Koliko košta izrada sajta za firmu?",
     a: "Zavisi od obima — predstavljanje firme na nekoliko strana nije isto što i katalog proizvoda ili onlajn poručivanje. Zato posle prvog razgovora dobijate grubu procenu opsega i cene. Taj korak je besplatan i ni na šta vas ne obavezuje.",
   },
@@ -145,10 +157,10 @@ const Story = memo(function Story({ onPick }) {
 
         <div className="swp-deck" data-s="deck">
           <div className="swp-beat" data-s="beat">
-            <h1>Softver po meri koji raste sa vašom firmom</h1>
+            <h1>Izrada sajta i softvera po meri za male firme u Srbiji</h1>
             <p>
-              Porudžbine stižu telefonom, na Viber i mejlom. Evidencija je u svesci, u Excelu i nečijoj glavi.
-              Skrolujte i pogledajte kako od toga, deo po deo, pravim sistem.
+              Treba vam sajt koji vam donosi upite ili poslovni softver koji zamenjuje svesku i Excel? Pravim oba, i jedno i drugo može da raste sa vašom firmom.
+              Porudžbine stižu telefonom, na Viber i mejlom, a evidencija je u svesci i nečijoj glavi. Skrolujte i pogledajte kako od toga, deo po deo, pravim sistem.
             </p>
             <div className="swp-go">
               <a className="swp-btn" href="#kontakt" onClick={() => track("lead_form_open", "hero")}>Zakažite besplatan razgovor</a>
@@ -328,8 +340,8 @@ export function SoftverPoMeriPage() {
   }).current;
 
   useSeo({
-    title: "Izrada sajtova i softvera po meri za firme — PlatniListić",
-    description: "Pravim moderne sajtove i softver po meri za male firme u Srbiji: brz sajt koji radi na telefonu, evidencija porudžbina, izveštaji. Priča jednog projekta.",
+    title: "Izrada sajta i poslovnog softvera po meri za firme — PlatniListić",
+    description: "Izrada sajta za firmu i poslovnog softvera po meri u Srbiji: evidencija porudžbina, radni nalozi, zamena Excela. Prvi razgovor i gruba procena besplatni.",
     path: LEAD_PATH,
     faq: FAQ,
     jsonLd: {
@@ -352,6 +364,14 @@ export function SoftverPoMeriPage() {
         "url": "https://www.platnilistic.rs",
         "email": CONTACT_EMAIL,
       },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Usluge",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Izrada sajta za firmu" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Poslovni softver po meri" } },
+        ],
+      },
       "description": "Izrada modernih veb-sajtova za firme i internih web aplikacija po meri za mala i srednja preduzeća: evidencija porudžbina i radnih naloga, šifarnik kupaca, prava pristupa po ulozi i izveštaji za vlasnika.",
       }],
     },
@@ -365,6 +385,7 @@ export function SoftverPoMeriPage() {
           <a href="#uloga">Šta radim za vas</a>
           <a href="#prica">Priča projekta</a>
           <a href="#sajt">Izrada sajta</a>
+          <a href="#cena">Cena</a>
           <a href="#pitanja">Pitanja</a>
         </nav>
         <a className="swp-btn" href="#kontakt" onClick={() => track("lead_form_open", "header")}>Razgovor</a>
@@ -457,7 +478,7 @@ export function SoftverPoMeriPage() {
 
       <section className="swp-band">
         <div className="swp-in">
-          <h2>Šta još pravim za mala i srednja preduzeća</h2>
+          <h2>Poslovni softver po meri: šta sve mogu da napravim</h2>
           <ul className="swp-also">
             {ALSO.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}
           </ul>
@@ -471,7 +492,7 @@ export function SoftverPoMeriPage() {
 
       <section className="swp-band swp-pale" id="sajt">
         <div className="swp-in">
-          <h2>Vaši kupci su već na internetu. Da li tamo nalaze vas?</h2>
+          <h2>Izrada sajta za firmu: vaši kupci su već na internetu</h2>
           <div className="swp-stats">
             {WEB_STATS.map((s) => <div key={s.value}><b>{s.value}</b><span>{s.label}</span></div>)}
           </div>
@@ -484,6 +505,25 @@ export function SoftverPoMeriPage() {
             <li>Kasnije se na isti sajt dodaju katalog, poručivanje ili alat po meri.</li>
             <li>Ovaj sajt sam napravio na isti način.</li>
           </ul>
+        </div>
+      </section>
+
+      <section className="swp-band" id="cena">
+        <div className="swp-in">
+          <h2>Cena izrade sajta i softvera po meri: od čega zavisi</h2>
+          <p>
+            Fiksan cenovnik bi bio nepošten, jer sajt od pet strana i sistem za porudžbine nisu isti posao.
+            Cena zavisi od nekoliko stvari koje se jasno vide pre početka rada:
+          </p>
+          <ul className="swp-web">
+            <li><b>Sajt:</b> broj strana, da li postoji katalog ili poručivanje, i da li tekstove i slike imate spremne.</li>
+            <li><b>Softver:</b> koliko različitih ljudi radi u njemu, koje izveštaje vlasnik želi i da li se povezuje sa programom koji već imate.</li>
+            <li><b>Održavanje:</b> kakva podrška vam treba posle isporuke.</li>
+          </ul>
+          <p>
+            Posle prvog razgovora dobijate popis zahteva po prioritetu i grubu procenu opsega i cene, pre bilo kakve obaveze.{" "}
+            <a href="#kontakt" onClick={() => track("lead_form_open", "cena")}>Zatražite procenu.</a>
+          </p>
         </div>
       </section>
 
