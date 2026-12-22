@@ -35,6 +35,7 @@ export const SOFTWARE_POSTS = {
   "pdv-prag-preduzetnik": "crossing the PDV threshold means order volume already grew",
   "pausal-ili-doo": "outgrowing the simple structure; deciding how to run a real company",
   "frilenser-pausalac-firma": "becoming a firm with people — the moment handoffs start to exist",
+  "excel-ili-softver-po-meri": "compares a spreadsheet with a custom tool — the reader runs a process held together by Excel, the exact problem the lead page sells",
 
   // Employer signals — the reader demonstrably has staff and a payroll process.
   "porez-na-bonus": "pays bonuses, therefore has employees, therefore has a process",

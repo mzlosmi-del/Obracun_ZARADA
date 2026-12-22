@@ -73,7 +73,7 @@ Treća opcija je preskok u **DOO** — kada se to isplati razradili smo u poređ
 
 ## Kako da pratite gde ste
 
-Saberite promet iz KPO knjige od 1. januara (za 6M) i za poslednjih 365 dana (za 8M) — najkasnije krajem svakog kvartala, a mesečno ako ste iznad ~400.000 RSD mesečnog proseka (12 × 500.000 = tačno 6M). Mesečnu obavezu i efektivno opterećenje za vašu šifru delatnosti proverite u [paušal kalkulatoru](/pausal), a uslove za sam ulazak u paušal u vodiču o [paušalnom oporezivanju](/blog/pausalno-oporezivanje).
+Saberite promet iz KPO knjige od 1. januara (za 6M) i za poslednjih 365 dana (za 8M) — najkasnije krajem svakog kvartala, a mesečno ako ste iznad ~400.000 RSD mesečnog proseka (12 × 500.000 = tačno 6M). Mesečnu obavezu i efektivno opterećenje za vašu šifru delatnosti proverite u [paušal kalkulatoru](/pausal), a uslove za sam ulazak u paušal u vodiču o [paušalnom oporezivanju](/blog/pausalno-oporezivanje). Kada promet raste, raste i broj porudžbina i faktura, pa se pitanje evidencije pomera sa „koliko smo zaradili“ na „gde se gubi novac“ — o tome u vodiču [Excel ili softver po meri](/blog/excel-ili-softver-po-meri).
 
 ## Izvori
 

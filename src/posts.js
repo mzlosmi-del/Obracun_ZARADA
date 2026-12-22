@@ -3,6 +3,15 @@
 // all 28 articles (~150KB) into the chunk every reader downloads.
 export const POSTS = [
   {
+    id: "excel-ili-softver-po-meri",
+    date: "22. decembar 2026",
+    tag: "Biznis",
+    title: "Excel ili softver po meri: koliko koštaju greške u tabeli",
+    summary: "Excel tabela ili softver po meri? Kako greške u tabeli koštaju firmu: izgubljene porudžbine, stare cene, zalihe. Račun u dinarima i test od 5 pitanja.",
+    ogImage: "https://www.platnilistic.rs/media/blog/photo-1460925895917-afdab827c52f-1200.webp",
+    hasFaq: true,
+  },
+  {
     id: "e-bolovanje-poslodavac",
     date: "27. avgust 2026",
     tag: "Bolovanje",
